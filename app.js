@@ -31,6 +31,7 @@ function attachLiveFormatting(input) {
     const raw = parseNumber(input.value);
     input.value = raw ? formatInt(raw) : '';
     calculate();
+    calculateConverters();
   });
 }
 
@@ -41,6 +42,11 @@ const depositEl = document.getElementById('deposit');
 const rentEl = document.getElementById('rent');
 const rateEl = document.getElementById('rate');
 
+const convertDepositEl = document.getElementById('convertDeposit');
+const convertRentEl = document.getElementById('convertRent');
+const convertedRentEl = document.getElementById('convertedRent');
+const convertedDepositEl = document.getElementById('convertedDeposit');
+
 const resultCard = document.getElementById('resultCard');
 const emptyState = document.getElementById('emptyState');
 
@@ -50,9 +56,9 @@ const outTotalRent = document.getElementById('outTotalRent');
 const outMonthlyRatio = document.getElementById('outMonthlyRatio');
 const outAnnualYield = document.getElementById('outAnnualYield');
 
-[priceEl, depositEl, rentEl, rateEl].forEach(attachLiveFormatting);
+[priceEl, depositEl, rentEl, rateEl, convertDepositEl, convertRentEl].forEach(attachLiveFormatting);
 
-// ---------- Calculation (exact formula, no interpretation/thresholds) ----------
+// ---------- Main calculation (existing property valuation logic) ----------
 //
 // depositRent = (deposit / 1,000,000,000) * ratePerBillion
 // totalRent   = depositRent + cashRent
@@ -86,6 +92,25 @@ function calculate() {
   emptyState.hidden = true;
 }
 
+// ---------- Live rent/deposit converters ----------
+// The same editable rate is shared with the main calculator:
+// rent = (deposit / 1 billion) * monthly rent per billion
+// deposit = (rent / monthly rent per billion) * 1 billion
+
+function calculateConverters() {
+  const ratePerBillion = parseNumber(rateEl.value) || 30000000;
+  const deposit = parseNumber(convertDepositEl.value);
+  const rent = parseNumber(convertRentEl.value);
+
+  convertedRentEl.textContent = deposit > 0
+    ? formatInt((deposit / 1000000000) * ratePerBillion) + ' تومان'
+    : '—';
+
+  convertedDepositEl.textContent = rent > 0
+    ? formatInt((rent / ratePerBillion) * 1000000000) + ' تومان'
+    : '—';
+}
+
 // ---------- PWA install hint (Android Chrome doesn't always show a native prompt reliably) ----------
 
 const installHint = document.getElementById('installHint');
@@ -113,3 +138,6 @@ if ('serviceWorker' in navigator) {
     });
   });
 }
+
+// Show empty converter results on first load and keep rate changes in sync.
+calculateConverters();
