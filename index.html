@@ -6,7 +6,6 @@
 <meta name="theme-color" content="#0F1F2E">
 <meta name="description" content="محاسبه‌گر نسبت اجاره به قیمت ملک">
 <title>ارزندگی خرید ملک</title>
-
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
@@ -16,9 +15,7 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-
 <div class="app">
-
   <header class="app-header">
     <div class="brand">
       <span class="brand-mark">٪</span>
@@ -28,25 +25,20 @@
       </div>
     </div>
   </header>
-
   <main>
-
     <section class="card inputs-card">
       <div class="field">
         <label for="price">قیمت ملک <span class="unit">تومان</span></label>
         <input inputmode="numeric" id="price" class="num-input" placeholder="۱۰,۰۰۰,۰۰۰,۰۰۰" autocomplete="off">
       </div>
-
       <div class="field">
         <label for="deposit">مبلغ رهن <span class="unit">تومان</span></label>
         <input inputmode="numeric" id="deposit" class="num-input" placeholder="۲,۰۰۰,۰۰۰,۰۰۰" autocomplete="off">
       </div>
-
       <div class="field">
         <label for="rent">اجاره ماهانه <span class="unit">تومان</span></label>
         <input inputmode="numeric" id="rent" class="num-input" placeholder="۵۰,۰۰۰,۰۰۰" autocomplete="off">
       </div>
-
       <div class="field field-rate">
         <label for="rate">نرخ تبدیل رهن به اجاره</label>
         <div class="rate-row">
@@ -57,9 +49,32 @@
       </div>
     </section>
 
+    <section class="card converter-card" aria-labelledby="depositToRentTitle">
+      <h2 class="ledger-title" id="depositToRentTitle">تبدیل رهن به اجاره</h2>
+      <div class="field converter-field">
+        <label for="convertDeposit">مبلغ رهن <span class="unit">تومان</span></label>
+        <input inputmode="numeric" id="convertDeposit" class="num-input" placeholder="مثلاً ۱,۰۰۰,۰۰۰,۰۰۰" autocomplete="off">
+      </div>
+      <div class="conversion-result" aria-live="polite">
+        <span class="conversion-label">اجاره ماهانه معادل</span>
+        <strong class="conversion-value" id="convertedRent">—</strong>
+      </div>
+    </section>
+
+    <section class="card converter-card" aria-labelledby="rentToDepositTitle">
+      <h2 class="ledger-title" id="rentToDepositTitle">تبدیل اجاره به رهن</h2>
+      <div class="field converter-field">
+        <label for="convertRent">اجاره ماهانه <span class="unit">تومان</span></label>
+        <input inputmode="numeric" id="convertRent" class="num-input" placeholder="مثلاً ۳۰,۰۰۰,۰۰۰" autocomplete="off">
+      </div>
+      <div class="conversion-result" aria-live="polite">
+        <span class="conversion-label">مبلغ رهن معادل</span>
+        <strong class="conversion-value" id="convertedDeposit">—</strong>
+      </div>
+    </section>
+
     <section class="card result-card" id="resultCard" hidden>
       <h2 class="ledger-title">تفکیک محاسبه</h2>
-
       <div class="ledger">
         <div class="ledger-row">
           <span class="ledger-label">اجاره معادل رهن</span>
@@ -74,9 +89,7 @@
           <span class="ledger-value" id="outTotalRent">—</span>
         </div>
       </div>
-
       <div class="divider"></div>
-
       <div class="headline-stats">
         <div class="stat">
           <span class="stat-value" id="outMonthlyRatio">—</span>
@@ -87,22 +100,16 @@
           <span class="stat-label">بازده ناخالص سالانه</span>
         </div>
       </div>
-
       <p class="disclaimer">در بازار ایران، این نسبت معمولاً بین ۰.۵٪ تا ۱٪ در ماه است. اگر نسبت شما در همین بازه باشد، قیمت خرید نسبت به اجاره‌اش ارزنده به‌حساب می‌آید. اگر نسبت از ۱٪ هم بیشتر شد، جای شک نیست — از نظر بازده اجاره، این ملک حتی جذاب‌تر است.</p>
     </section>
-
     <section class="card empty-state" id="emptyState">
       <p>قیمت ملک و اجاره ماهانه را وارد کن تا نسبت محاسبه شود.</p>
     </section>
-
   </main>
-
   <footer class="app-footer">
     <span id="installHint" class="install-hint" hidden>برای نصب روی گوشی، از منوی مرورگر گزینه «افزودن به صفحه اصلی» را بزن.</span>
   </footer>
-
 </div>
-
 <script src="app.js"></script>
 </body>
 </html>

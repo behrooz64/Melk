@@ -170,6 +170,46 @@ main {
   padding: 4px 0;
 }
 
+/* Live converters */
+
+.converter-card {
+  padding: 18px;
+}
+
+.converter-card .ledger-title {
+  margin-bottom: 10px;
+}
+
+.converter-field {
+  padding-top: 8px;
+  margin-bottom: 12px;
+  border-bottom: none;
+}
+
+.conversion-result {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: var(--ink-2);
+  border: 1px solid var(--panel-line);
+  border-radius: 12px;
+  padding: 13px 14px;
+}
+
+.conversion-label {
+  color: var(--text-lo);
+  font-size: 12.5px;
+}
+
+.conversion-value {
+  color: var(--brass);
+  font-size: 17px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  text-align: left;
+}
+
 /* Result card */
 
 .result-card {
@@ -290,4 +330,9 @@ main {
 
 @media (prefers-reduced-motion: no-preference) {
   .card { transition: transform 0.15s ease; }
+}
+
+@media (max-width: 360px) {
+  .conversion-result { align-items: flex-start; flex-direction: column; }
+  .conversion-value { text-align: right; }
 }

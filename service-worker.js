@@ -1,4 +1,4 @@
-const CACHE_NAME = 'rent-ratio-v1';
+const CACHE_NAME = 'rent-ratio-v2';
 
 const APP_SHELL = [
   './',
